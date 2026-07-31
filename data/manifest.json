@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "name": "summary.json",
+      "description": "상단 요약카드와 구성요소 평균"
+    },
+    {
+      "name": "regions.json",
+      "description": "148개 지역별 FarmSafe 점수"
+    },
+    {
+      "name": "priority_facilities.json",
+      "description": "우선관리 시설 100개"
+    },
+    {
+      "name": "region_details.json",
+      "description": "지역별 상세정보와 우선관리 시설"
+    }
+  ],
+  "counts": {
+    "facilities": 8593,
+    "regions": 148,
+    "priority_facilities": 100
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "service_name": "FarmSafe 360",
+  "service_subtitle": "AI 기반 농촌 수자원·시설 통합 안전진단 서비스",
+  "total_facilities": 8593,
+  "scored_facilities": 8591,
+  "total_regions": 148,
+  "average_farmsafe_score": 59.1056,
+  "risk_facilities": 954,
+  "warning_facilities": 4051,
+  "grade_distribution": {
+    "주의": 4051,
+    "안심": 1566,
+    "관심": 1432,
+    "위험": 954,
+    "매우안심": 588
+  },
+  "components": [
+    {
+      "key": "water_stability_score",
+      "label": "용수안정성",
+      "mean_score": 48.2677,
+      "median_score": 47.1116,
+      "coverage_pct": 60.4795
+    },
+    {
+      "key": "drought_response_score",
+      "label": "가뭄대응력",
+      "mean_score": null,
+      "median_score": null,
+      "coverage_pct": 0.0
+    },
+    {
+      "key": "facility_safety_score",
+      "label": "시설안전성",
+      "mean_score": 63.0735,
+      "median_score": 62.5,
+      "coverage_pct": 99.9418
+    },
+    {
+      "key": "water_quality_score",
+      "label": "수질안전성",
+      "mean_score": 50.0887,
+      "median_score": 50.8349,
+      "coverage_pct": 10.9159
+    },
+    {
+      "key": "disaster_response_score",
+      "label": "재난대응력",
+      "mean_score": 55.7046,
+      "median_score": 58.7039,
+      "coverage_pct": 39.9162
+    }
+  ],
+  "highest_risk_region": {
+    "region_name": "경기도 광명시",
+    "farmsafe_score": 17.2453,
+    "risk_score": 82.7547,
+    "grade": "위험",
+    "coverage_pct": 50.0
+  },
+  "safest_region": {
+    "region_name": "경기도 남양주시",
+    "farmsafe_score": 71.5775,
+    "risk_score": 28.4225,
+    "grade": "관심",
+    "coverage_pct": 80.0
+  },
+  "score_weights": {
+    "용수안정성": 30,
+    "가뭄대응력": 20,
+    "시설안전성": 20,
+    "수질안전성": 15,
+    "재난대응력": 15
+  },
+  "score_notice": "공개데이터의 상대분포와 시설 안전등급을 통합한 탐색적 지수이며, 법정 안전판정이나 수질판정을 대체하지 않습니다."
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FarmSafe 360</title>
+  <meta name="description" content="AI 기반 농촌 수자원·시설 통합 안전진단 서비스" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap"><div class="brand-mark">F360</div><div><div class="brand">FarmSafe 360</div><div class="tagline">AI 기반 농촌 수자원·시설 통합 안전진단 서비스</div></div></div>
+    <nav><a href="#overview">종합현황</a><a href="#region">지역진단</a><a href="#priority">우선관리</a><a href="#method">산정방식</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">KRC PUBLIC DATA × AI</span><h1>흩어진 농촌 안전정보를<br />하나의 점수로 연결합니다.</h1><p>저수율·가뭄·시설안전·수질·재난대응 데이터를 통합해 지역과 시설의 위험 원인을 진단하고 우선관리 대상을 제시합니다.</p><div class="hero-actions"><a class="btn primary" href="#region">지역 진단 시작</a><a class="btn ghost" href="#priority">위험시설 보기</a></div></div>
+      <div class="hero-panel"><div class="score-ring"><div><span id="avgScore">-</span><small>전국 평균</small></div></div><div class="hero-mini-grid"><div><strong id="totalFacilities">-</strong><span>분석 시설</span></div><div><strong id="totalRegions">-</strong><span>분석 지역</span></div><div><strong id="riskFacilities">-</strong><span>위험·주의</span></div><div><strong id="scoredFacilities">-</strong><span>점수 산출</span></div></div></div>
+    </section>
+    <section id="overview" class="section"><div class="section-head"><div><span class="eyebrow">OVERVIEW</span><h2>전국 농촌 안전 종합현황</h2></div><p>5개 핵심 영역을 통합해 지역별 상대적 안전수준을 진단합니다.</p></div><div class="grid-2"><article class="card"><div class="card-title"><h3>구성요소 평균점수</h3><span>100점 기준</span></div><canvas id="componentChart"></canvas></article><article class="card"><div class="card-title"><h3>시설 종합등급 분포</h3><span>전체 분석 시설</span></div><canvas id="gradeChart"></canvas></article></div><div class="insight-strip"><div><span>최고위험 지역</span><strong id="highestRiskRegion">-</strong><small id="highestRiskScore">-</small></div><div><span>가장 안전한 지역</span><strong id="safestRegion">-</strong><small id="safestScore">-</small></div><div><span>핵심 활용</span><strong>위험 진단 → 원인 설명 → 우선 대응</strong><small>농업인·주민·관리기관 맞춤형</small></div></div></section>
+    <section id="region" class="section alt"><div class="section-head"><div><span class="eyebrow">REGION DIAGNOSIS</span><h2>지역별 FarmSafe 진단</h2></div><div class="select-wrap"><select id="regionSelect" aria-label="지역 선택"></select></div></div><div class="region-layout"><article class="card score-card"><div class="grade-pill" id="regionGrade">-</div><div class="big-score"><span id="regionScore">-</span><small>/100</small></div><h3 id="regionName">지역을 선택하세요</h3><p id="regionMessage">지역별 종합점수와 취약요인을 확인할 수 있습니다.</p><div class="coverage"><span>데이터 커버리지</span><div class="progress"><i id="coverageBar"></i></div><strong id="coverageText">-</strong></div></article><article class="card"><div class="card-title"><h3>세부 진단</h3><span>구성요소별 점수</span></div><canvas id="regionRadar"></canvas></article><article class="card detail-card"><div class="card-title"><h3>지역 지표</h3><span>시설·대피·홍수</span></div><div class="detail-grid"><div><span>시설 수</span><strong id="regionFacilityCount">-</strong></div><div><span>점수 산출 시설</span><strong id="regionScoredCount">-</strong></div><div><span>대피소 수용력</span><strong id="regionShelterCapacity">-</strong></div><div><span>홍수 관련 이력</span><strong id="regionFloodCount">-</strong></div></div></article></div></section>
+    <section id="priority" class="section"><div class="section-head"><div><span class="eyebrow">PRIORITY MANAGEMENT</span><h2>우선관리 시설</h2></div><div class="table-tools"><input id="facilitySearch" type="search" placeholder="시설명·지역 검색" /><select id="typeFilter"><option value="">전체 유형</option></select></div></div><div class="card table-card"><div class="table-wrap"><table><thead><tr><th>순위</th><th>시설명</th><th>유형</th><th>지역</th><th>FarmSafe</th><th>등급</th><th>주요 취약요인</th><th>커버리지</th></tr></thead><tbody id="priorityTableBody"></tbody></table></div></div></section>
+    <section id="method" class="section alt"><div class="section-head"><div><span class="eyebrow">METHODOLOGY</span><h2>FarmSafe 지수 산정방식</h2></div><p>공개데이터의 상대분포와 안전등급을 통합하고, 결측 항목은 가중치를 재정규화합니다.</p></div><div class="method-grid" id="methodGrid"></div><div class="notice"><strong>해석 유의사항</strong><p id="scoreNotice"></p></div></section>
+  </main>
+  <footer><div><strong>FarmSafe 360</strong><span>한국농어촌공사 공공데이터 기반 분석형 웹서비스</span></div><small>Prototype for the 3rd KRC AI Digital Innovation Contest</small></footer>
+  <script src="data/data.js"></script><script src="assets/app.js"></script>
+</body></html>
